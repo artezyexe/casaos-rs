@@ -1,0 +1,19 @@
+[Unit]
+Description=CasaOS-RS core service (Rust port of CasaOS)
+Documentation=https://github.com/icewhaletech/casaos
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/local/bin/casaos-rs -c /etc/casaos/casaos.conf
+Restart=always
+RestartSec=3
+User=root
+LimitNOFILE=65535
+# Hardening that still allows managing /DATA, mounts and Samba.
+ProtectSystem=false
+PrivateTmp=false
+
+[Install]
+WantedBy=multi-user.target

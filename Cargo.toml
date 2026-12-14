@@ -1,0 +1,54 @@
+[package]
+name = "casaos-rs"
+version = "0.4.11"
+edition = "2021"
+description = "Rust reimplementation of the CasaOS core service (API-compatible v1/v2)"
+license = "Apache-2.0"
+rust-version = "1.75"
+
+[[bin]]
+name = "casaos-rs"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.7", features = ["macros", "multipart", "ws"] }
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["cors", "compression-gzip", "trace", "fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.31", features = ["bundled"] }
+sysinfo = "0.30"
+walkdir = "2"
+zip = { version = "0.6", default-features = false, features = ["deflate"] }
+tar = "0.4"
+flate2 = "1"
+mime_guess = "2"
+image = { version = "0.24", default-features = false, features = ["jpeg", "png", "gif", "bmp"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+anyhow = "1"
+thiserror = "1"
+configparser = "3"
+reqwest = { version = "0.11", default-features = false, features = ["stream", "rustls-tls", "json"] }
+futures-util = "0.3"
+urlencoding = "2"
+percent-encoding = "2"
+md5 = "0.7"
+natord = "1"
+tempfile = "3"
+jsonwebtoken = "9"
+libc = "0.2"
+
+[profile.dev]
+# Faster incremental builds on small ARM boards; debug=2 doubles link time.
+debug = 1
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

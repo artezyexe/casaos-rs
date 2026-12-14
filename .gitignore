@@ -1,0 +1,6 @@
+/target
+*.db
+*.db-shm
+*.db-wal
+casaos-rs
+/config/casaos.conf

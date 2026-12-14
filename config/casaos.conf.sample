@@ -1,0 +1,41 @@
+[app]
+PAGE_SIZE = 10
+RuntimeRootPath = /var/run/casaos
+LogPath = /var/log/casaos/
+LogSaveName = log
+LogFileExt = log
+DBPath = /var/lib/casaos
+ShellPath = /usr/share/casaos/shell
+UserDataPath = /var/lib/casaos/conf
+TmpPath = /var/tmp/casaos-rs
+
+[server]
+# CasaOS listens on a random loopback port behind its gateway. This rewrite is
+# standalone, so it binds a fixed address. Use 0.0.0.0:8080 only behind a
+# reverse proxy and set an ApiToken (or keep JWT auth) in that case.
+Listen = 127.0.0.1:8080
+HttpPort =
+ServerApi =
+
+[auth]
+# Loopback requests are always trusted (same behaviour as the Go service).
+# Non-loopback requests need a CasaOS gateway JWT or the static ApiToken.
+Enabled = true
+ApiToken =
+PublicKey = /var/run/casaos/publickey.pem
+
+[samba]
+CasaConf = /etc/samba/smb.casa.conf
+MainConf = /etc/samba/smb.conf
+Service = smbd
+
+[system]
+# Shutdown/reboot endpoints are refused unless this is true.
+AllowPowerActions = false
+
+[storage]
+RcloneConfig = /root/.config/rclone/rclone.conf
+
+[zerotier]
+Url = http://127.0.0.1:9993
+TokenFile = /var/lib/zerotier-one/authtoken.secret
