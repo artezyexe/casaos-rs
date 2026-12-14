@@ -1,6 +1,6 @@
 [Unit]
 Description=CasaOS-RS core service (Rust port of CasaOS)
-Documentation=https://github.com/icewhaletech/casaos
+Documentation=https://github.com/artezyexe/casaos-rs
 After=network-online.target
 Wants=network-online.target
 
