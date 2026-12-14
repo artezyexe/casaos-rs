@@ -65,6 +65,29 @@ sudo systemctl enable --now casaos-rs
 
 The unit uses `Type=notify`; the binary implements `sd_notify` itself.
 
+### Web UI (stock CasaOS frontend)
+
+This repository is the API service only. To get the familiar dashboard, nginx
+can serve the official CasaOS-UI build and proxy `/v1`, `/v2`, `/v3` to the
+Rust service:
+
+```bash
+sudo ./scripts/install-web-ui.sh
+```
+
+Open `http://<host-ip>/` and log in with any username/password (the script
+shims CasaOS-UserService with a single implicit `admin`; the API itself trusts
+nginx because it connects over loopback).
+
+Working: dashboard widgets, the **Files** app (browse, upload, download,
+rename, archive via the Rust API), settings that use core endpoints.
+Not working: **App Store** (needs `casaos-app-management`), message-bus /
+socket.io live events, cloud OAuth and the web SSH terminal.
+
+> Port 80 is then open on the LAN without authentication, same trust model as a
+> stock CasaOS box. Do not expose it to the internet without a reverse proxy
+> with auth and TLS.
+
 ### Run standalone
 
 ```bash
