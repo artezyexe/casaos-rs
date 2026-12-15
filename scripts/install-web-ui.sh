@@ -31,7 +31,7 @@ install -Dm644 "$REPO_DIR/config/web-custom.js" /var/lib/casaos/www/js/custom.js
 install -Dm644 "$REPO_DIR/config/web-custom.css" /var/lib/casaos/www/css/custom.css
 python3 "$REPO_DIR/scripts/patch-web-ui.py" /var/lib/casaos/www
 # Bust the cached references from older installs.
-sed -i 's#/js/custom.js"#/js/custom.js?v=2"#; s#/css/custom.css"#/css/custom.css?v=2"#' /var/lib/casaos/www/index.html
+sed -i 's#/js/custom.js[^"]*"#/js/custom.js?v=5"#; s#/css/custom.css[^"]*"#/css/custom.css?v=2"#' /var/lib/casaos/www/index.html
 
 echo ">> installing nginx site"
 install -Dm644 "$REPO_DIR/config/nginx-upgrade.conf" /etc/nginx/conf.d/casaos-upgrade.conf

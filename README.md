@@ -75,19 +75,26 @@ Rust service:
 sudo ./scripts/install-web-ui.sh
 ```
 
-Open `http://<host-ip>/` and log in with any username/password (the script
-shims CasaOS-UserService with a single implicit `admin`; the API itself trusts
-nginx because it connects over loopback).
+Open `http://<host-ip>/`: it goes straight to the dashboard. `config/web-custom.js`
+seeds a local session before the Vue app starts, so the stock login, account and
+logout screens never appear (the nginx shim is the only user service; clearing
+site data re-seeds it on the next load).
 
 Working: dashboard widgets, the **Files** app (browse, upload, download,
 rename, archive via the Rust API), settings that use core endpoints.
-The **App Store** tile is hidden by `config/web-custom.js` because this port
-does not include `casaos-app-management`. Also not working: message-bus /
-socket.io live events, cloud OAuth and the web SSH terminal.
+
+Hidden because this port has no matching backend: the **App Store** tile and
+the custom-install plus button (`casaos-app-management` is not ported),
+**Merge Storages** (no storage-merge service), **Terminal & Logs** / web SSH,
+and the account/logout entry. Also not working: message-bus / socket.io live
+events and cloud OAuth.
 
 The installer also:
 
 - applies `config/web-custom.css`, a translucent glass theme for the dashboard;
+- injects `config/web-custom.js`, which seeds the implicit local session and
+  hides the App Store, add-app, merge-storage, terminal/logs and account/logout
+  entries that have no backend here;
 - patches the UI bundle with `scripts/patch-web-ui.py` so dotfiles are listed;
 - fills `sys_disk` in `/v1/sys/utilization`, which the Storage widget reads
   (the core also exposes `/v1/sys/disk` with the same `df` numbers).
