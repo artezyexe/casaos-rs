@@ -81,7 +81,8 @@ nginx because it connects over loopback).
 
 Working: dashboard widgets, the **Files** app (browse, upload, download,
 rename, archive via the Rust API), settings that use core endpoints.
-Not working: **App Store** (needs `casaos-app-management`), message-bus /
+The **App Store** tile is hidden by `config/web-custom.js` because this port
+does not include `casaos-app-management`. Also not working: message-bus /
 socket.io live events, cloud OAuth and the web SSH terminal.
 
 > Port 80 is then open on the LAN without authentication, same trust model as a
