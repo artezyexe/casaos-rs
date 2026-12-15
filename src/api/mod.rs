@@ -40,6 +40,7 @@ pub fn build(state: AppState) -> Router {
         .route("/v1/sys/version", get(system::version_check))
         .route("/v1/sys/update", post(system::system_update))
         .route("/v1/sys/hardware", get(system::hardware))
+        .route("/v1/sys/disk", get(system::disk))
         .route("/v1/sys/logs", get(system::logs))
         .route("/v1/sys/utilization", get(system::utilization))
         .route("/v1/sys/proxy", get(system::proxy))

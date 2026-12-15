@@ -85,6 +85,13 @@ The **App Store** tile is hidden by `config/web-custom.js` because this port
 does not include `casaos-app-management`. Also not working: message-bus /
 socket.io live events, cloud OAuth and the web SSH terminal.
 
+The installer also:
+
+- applies `config/web-custom.css`, a translucent glass theme for the dashboard;
+- patches the UI bundle with `scripts/patch-web-ui.py` so dotfiles are listed;
+- fills `sys_disk` in `/v1/sys/utilization`, which the Storage widget reads
+  (the core also exposes `/v1/sys/disk` with the same `df` numbers).
+
 > Port 80 is then open on the LAN without authentication, same trust model as a
 > stock CasaOS box. Do not expose it to the internet without a reverse proxy
 > with auth and TLS.

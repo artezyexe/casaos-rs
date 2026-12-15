@@ -1,0 +1,73 @@
+/*
+ * CasaOS-RS glass theme.
+ *
+ * The stock dashboard uses one shared layer (`.blur-background`) behind app
+ * tiles, widgets and the add-card skeleton. Raising its blur and lowering its
+ * fill makes the wallpaper read through while the dark tint keeps white text
+ * above the 4.5:1 contrast target from the UI UX Pro Max glassmorphism rules:
+ *   backdrop blur 10-20px, translucent fill 15-30%, 1px light border.
+ */
+:root {
+	--casaos-glass-fill: rgba(17, 21, 29, 0.28);
+	--casaos-glass-fill-hover: rgba(22, 28, 38, 0.38);
+	--casaos-glass-border: rgba(255, 255, 255, 0.2);
+	--casaos-glass-highlight: rgba(255, 255, 255, 0.16);
+	--casaos-glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.26);
+}
+
+.blur-background {
+	background-color: var(--casaos-glass-fill) !important;
+	-webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+	backdrop-filter: blur(18px) saturate(165%) !important;
+	border: 1px solid var(--casaos-glass-border) !important;
+	box-shadow:
+		inset 0 1px 0 var(--casaos-glass-highlight),
+		var(--casaos-glass-shadow) !important;
+	transition:
+		background-color 0.25s ease,
+		box-shadow 0.25s ease;
+}
+
+.common-card:hover > .blur-background,
+.widget:hover > .blur-background {
+	background-color: var(--casaos-glass-fill-hover) !important;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.24),
+		0 14px 38px rgba(0, 0, 0, 0.34) !important;
+}
+
+/* Keep labels legible on bright wallpapers without dimming the whole scene. */
+.app-card p,
+.widget-title,
+.widget .widget-content {
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* Keyboard users need a visible target on the glass surface. */
+.app-card:focus-visible,
+.common-card:focus-visible,
+.widget:focus-visible {
+	outline: 2px solid rgba(124, 196, 255, 0.9);
+	outline-offset: 3px;
+}
+
+/* The stock top bar is an opaque white strip; let the wallpaper through and
+   keep the icons light enough to pass contrast on the dark glass. */
+.navbar.top-bar {
+	background: rgba(13, 17, 24, 0.42) !important;
+	-webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+	backdrop-filter: blur(16px) saturate(160%) !important;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.top-bar .navbar-item,
+.top-bar .picon,
+.top-bar .icon {
+	color: #f3f5f6 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.blur-background {
+		transition: none;
+	}
+}

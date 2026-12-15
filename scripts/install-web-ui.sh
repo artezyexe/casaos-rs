@@ -28,8 +28,10 @@ tar xzf "$tmp/ui.tar.gz" -C "$tmp"
 install -d /var/lib/casaos/www
 cp -a "$tmp/build/sysroot/var/lib/casaos/www/." /var/lib/casaos/www/
 install -Dm644 "$REPO_DIR/config/web-custom.js" /var/lib/casaos/www/js/custom.js
-# Bust the cached reference from older installs.
-sed -i 's#/js/custom.js"#/js/custom.js?v=2"#' /var/lib/casaos/www/index.html
+install -Dm644 "$REPO_DIR/config/web-custom.css" /var/lib/casaos/www/css/custom.css
+python3 "$REPO_DIR/scripts/patch-web-ui.py" /var/lib/casaos/www
+# Bust the cached references from older installs.
+sed -i 's#/js/custom.js"#/js/custom.js?v=2"#; s#/css/custom.css"#/css/custom.css?v=2"#' /var/lib/casaos/www/index.html
 
 echo ">> installing nginx site"
 install -Dm644 "$REPO_DIR/config/nginx-upgrade.conf" /etc/nginx/conf.d/casaos-upgrade.conf

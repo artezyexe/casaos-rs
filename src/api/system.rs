@@ -48,6 +48,10 @@ pub async fn hardware() -> Response {
     }))
 }
 
+pub async fn disk() -> Response {
+    ok(sys::disk_usage("/"))
+}
+
 pub async fn utilization(State(state): State<AppState>) -> Response {
     let (cpu_percent, cpu_num, temperature, cpu_model, mem, net) = {
         let mut guard = state.sys.lock().unwrap_or_else(|e| e.into_inner());
@@ -64,6 +68,16 @@ pub async fn utilization(State(state): State<AppState>) -> Response {
         )
     };
 
+    let disk = sys::disk_usage("/");
+    let disk_total = disk["total"].as_u64().unwrap_or(0);
+    let disk_used = disk["used"].as_u64().unwrap_or(0);
+    let disk_avail = disk["free"].as_u64().unwrap_or(0);
+    let disk_health = if disk["usedPercent"].as_f64().unwrap_or(0.0) >= 90.0 {
+        "Damage"
+    } else {
+        "Healthy"
+    };
+
     let mut data = json!({
         "cpu": {
             "percent": cpu_percent,
@@ -74,6 +88,15 @@ pub async fn utilization(State(state): State<AppState>) -> Response {
         },
         "mem": mem,
         "net": net,
+        // The stock UI's Storage widget reads these merged system values
+        // instead of calling /v1/sys/disk.
+        "sys_disk": {
+            "size": disk_total,
+            "used": disk_used,
+            "avail": disk_avail,
+            "health": disk_health,
+        },
+        "sys_usb": [],
     });
 
     if let Ok(extra) = state.system_temp.lock() {
