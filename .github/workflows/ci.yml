@@ -27,6 +27,8 @@ jobs:
         run: cargo test
       - name: Smoke test
         run: |
-          sudo apt-get update
-          sudo apt-get install -y jq unzip
-          BIN=./target/release/casaos-rs ./scripts/smoke-test.sh
+          if ! command -v jq >/dev/null || ! command -v unzip >/dev/null; then
+            sudo timeout 180 apt-get update
+            sudo apt-get install -y jq unzip
+          fi
+          timeout 300 env BIN=./target/release/casaos-rs ./scripts/smoke-test.sh
